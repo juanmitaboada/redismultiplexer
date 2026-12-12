@@ -237,6 +237,24 @@ python3 bench/rmbench.py run --tag quick --label local \
 See `bench/README.md` for scenarios, metrics and the renderer contract, and
 `bench/BASELINE.md` for the reference numbers.
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/juanmitaboada/redismultiplexer/raw/HEAD/docs/images/bench/fast-across-versions-dark.svg?sanitize=true"><img alt="Bar chart of the fast tier's throughput in messages per second, versions 1.0.7, 1.0.8, 1.1.0, 1.1.1 and 1.1.2, with one, two and eight children" src="docs/images/bench/fast-across-versions-light.svg" width="760"></picture></p>
+
+Throughput across published versions, fast tier (msg/s, median of 9 rounds; the
+full tables, the method and the notes are in `bench/BASELINE.md`):
+
+| scenario | 1.0.7 | 1.0.8 | 1.1.0 | 1.1.1 | 1.1.2 |
+|---|---|---|---|---|---|
+| fast.c1 | 932 | 32826 | 46478 | 45153 | 45342 |
+| fast.c2 | 1858 | 61424 | 78300 | 76187 | 75073 |
+| fast.c8 | 7324 | 74630 | 88237 | 83430 | 86087 |
+| fast_fanout | 1864 | 59810 | 76315 | 75476 | 74498 |
+| fast_ordering | 1276 | 47389 | 87018 | 86762 | 87056 |
+| fast_filter | 1864 | 61722 | 98075 | 96834 | 96138 |
+| fast_limits | 1864 | 59291 | 75035 | 74750 | 74307 |
+| fast_ordering_remote | (1) | 1361 | 6000 | 5994 | 5996 |
+
+(1) 1.0.7 does not exit after SIGINT in this scenario.
+
 ## Full example configuration
 
 ```yaml
