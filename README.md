@@ -165,6 +165,8 @@ redismultiplexer --version          # also: version
 redismultiplexer --help             # also: help, -h
 ```
 
+Installed from the Snap Store, the program is strictly confined and uses the `home` interface: it reads and writes only under your home directory and not inside a hidden directory (a name that starts with a dot), also when a link leads into one. Keep the configuration file, and the `pid` and `status` files it names, in such a place.
+
 At start the configuration is checked. A file that cannot be used (an unknown `mode`, no clients, a limit key without `hardlimit`, a filter option without `filter`, a timeout out of range, a regular expression that does not compile, among others) stops the program with exit code 2 and the reason. A key the program does not know is named in a warning and ignored; settings that work but are odd (`ordering_buffer_time` or `ordering_limit` without `ordering`, `ordering` without `ordering_buffer_time`, `ordering_buffer_time: 0`, `deleteblock: 0`, `softlimit` not under `hardlimit`, a client name empty or used twice) get a warning too, and the program starts.
 
 Signals: SIGINT, SIGTERM and SIGHUP stop the program cleanly. Started with SIGHUP ignored (as under `nohup`), it keeps ignoring it.

@@ -723,15 +723,15 @@ In the night's fast tier 1.1.1 and 1.1.2 read 0.95 to 1.00 of 1.1.0, inside the
 ranges, and deep's q_mixed_plain 1.1.2/1.1.0 0.98 to 0.99 with the ranges apart. So
 1.1.0 and 1.1.2 were measured again, alone, interleaved with the first version
 alternating, the fast tier and q_mixed_plain at scale 30, 10 rounds each, in two runs:
-B-4c 2026-11-30 12:26 to 12:45; B-4d 2026-12-12 18:05 to 18:24. The reading was fixed
+the first 2026-11-30 12:26 to 12:45; the second 2026-12-12 18:05 to 18:24. The reading was fixed
 before the first run: a scenario reads "1.1.2 slower" when the ratio of the medians is
 under 0.97 with the ranges apart ("faster" over 1.03 with the ranges apart), and
 counts as a difference only if both runs read it. No scenario does: the ranges overlap
-and the ratios are 0.96 to 1.20 (B-4c); 1.00 to 1.01 (B-4d). Both runs read lower than
-the night for both versions (fast.c8 for 1.1.0: 61253 (B-4c), 63271 (B-4d) against
+and the ratios are 0.96 to 1.20 (first run); 1.00 to 1.01 (second run). Both runs read lower than
+the night for both versions (fast.c8 for 1.1.0: 61253 (first run), 63271 (second run) against
 88237 the night), so only the ratios are read.
 
-| scenario | B-4c 1.1.0 | B-4c 1.1.2 | B-4c ratio | B-4d 1.1.0 | B-4d 1.1.2 | B-4d ratio | reading |
+| scenario | run 1 1.1.0 | run 1 1.1.2 | run 1 ratio | run 2 1.1.0 | run 2 1.1.2 | run 2 ratio | reading |
 |---|---|---|---|---|---|---|---|
 | fast.c1 | 36512 (32767-47259) | 43885 (36003-47544) | 1.20 | 39403 (35906-43413) | 39574 (34149-41413) | 1.00 | no difference shown |
 | fast.c2 | 54519 (43589-79194) | 63548 (51837-81809) | 1.17 | 55013 (50445-74961) | 55354 (51716-55902) | 1.01 | no difference shown |
